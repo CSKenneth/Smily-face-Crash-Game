@@ -1,0 +1,42 @@
+{
+  "$schema": "https://charm.land/crush.json",
+  "providers": {
+    "bayleaf": {
+      "type": "openai-compat",
+      "base_url": "https://api.bayleaf.dev/v1",
+      "api_key": "$BAYLEAF_API_KEY",
+      "models": [
+        {
+          "id": "openrouter:z-ai/glm-5.1",
+          "name": "Z.ai: GLM 5.1 (BayLeaf)",
+          "context_window": 128000,
+          "max_tokens": 16384
+        },
+        {
+          "id": "openrouter:z-ai/glm-4.5-air",
+          "name": "Z.ai: GLM 4.5 Air (BayLeaf)",
+          "context_window": 128000,
+          "max_tokens": 16384
+        },
+        {
+          "id": "vertex:gemini-3.1-pro",
+          "name": "Gemini 3.1 Pro (BayLeaf Vertex)",
+          "context_window": 1000000,
+          "max_tokens": 32768
+        }
+      ]
+    }
+  },
+  "models": {
+    "bayleaf-large": {
+      "model": "openrouter:z-ai/glm-5.1",
+      "provider": "bayleaf",
+      "max_tokens": 16384
+    },
+    "bayleaf-small": {
+      "model": "openrouter:z-ai/glm-4.5-air", 
+      "provider": "bayleaf",
+      "max_tokens": 16384
+    }
+  }
+}
